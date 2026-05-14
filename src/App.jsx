@@ -1,6 +1,7 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Landing from './pages/Landing.jsx';
 import LunchWheel from './pages/LunchWheel.jsx';
+import FridayDeploy from './pages/FridayDeploy.jsx';
 
 export default function App() {
   const location = useLocation();
@@ -16,6 +17,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/lunch-wheel" element={<LunchWheel />} />
+        <Route path="/friday-deploy" element={<FridayDeploy />} />
         <Route path="*" element={<Landing />} />
       </Routes>
     </div>

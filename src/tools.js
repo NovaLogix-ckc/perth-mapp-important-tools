@@ -6,4 +6,11 @@ export const tools = [
     emoji: '🍔',
     status: 'live',
   },
+  {
+    slug: 'friday-deploy',
+    name: "It's Friday — Should I Deploy?",
+    tagline: 'Magic 8-Ball with a deploy-courage dial. Mostly says no.',
+    emoji: '🎱',
+    status: 'live',
+  },
 ];
