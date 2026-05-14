@@ -1,0 +1,263 @@
+.friday-deploy {
+  min-height: 100%;
+  width: 100%;
+  padding: 80px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(125, 211, 252, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(244, 114, 182, 0.08), transparent 40%),
+    #0e1116;
+  color: #e6edf3;
+  transition: background 0.4s ease;
+}
+
+.friday-deploy.fd-t4 {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 102, 153, 0.18), transparent 50%),
+    #0e1116;
+}
+.friday-deploy.fd-t5 {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 0, 80, 0.25), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(255, 200, 0, 0.18), transparent 50%),
+    #160810;
+  animation: fdPulseBg 1.6s ease-in-out infinite alternate;
+}
+@keyframes fdPulseBg {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(15deg); }
+}
+
+.fd-header h1 {
+  font-size: clamp(26px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #7dd3fc, #c084fc, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fd-sub {
+  color: #9ba8b6;
+  font-size: 15px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.fd-ball {
+  position: relative;
+  width: min(360px, 80vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 30% 25%, #4a4a4a 0%, #1a1a1a 35%, #050505 70%, #000 100%);
+  box-shadow:
+    inset -30px -40px 80px rgba(0, 0, 0, 0.9),
+    inset 25px 30px 70px rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 0 6px #0b0b0b,
+    0 0 0 7px #1f1f1f;
+  transition: transform 0.18s ease, box-shadow 0.3s ease;
+}
+.fd-ball:hover { transform: translateY(-3px); }
+.fd-ball:active { transform: scale(0.98); }
+.fd-ball:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 6px;
+}
+
+.fd-ball__highlight {
+  position: absolute;
+  top: 8%;
+  left: 18%;
+  width: 30%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.45), rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+.fd-ball__window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #1e3a8a 0%, #0b1d4d 60%, #050a1f 100%);
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 8px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fd-ball__triangle {
+  width: 78%;
+  aspect-ratio: 1 / 0.86;
+  clip-path: polygon(50% 8%, 96% 92%, 4% 92%);
+  background: linear-gradient(180deg, #1e3a8a 0%, #0e2566 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14% 8% 4%;
+  text-align: center;
+}
+
+.fd-prompt {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  color: #cbd5ff;
+  letter-spacing: 4px;
+  opacity: 0.7;
+}
+
+.fd-dots {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  color: #fff;
+  animation: fdBlink 0.5s steps(2) infinite;
+}
+@keyframes fdBlink {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+
+.fd-text {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(11px, 1.6vw, 14px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+  hyphens: auto;
+  animation: fdFadeIn 0.4s ease;
+}
+@keyframes fdFadeIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fd-ball.shake { animation: fdShake 0.18s ease-in-out infinite; }
+@keyframes fdShake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-6px, 3px) rotate(-2deg); }
+  50%  { transform: translate(5px, -4px) rotate(2deg); }
+  75%  { transform: translate(-4px, -3px) rotate(-1deg); }
+  100% { transform: translate(4px, 4px) rotate(1deg); }
+}
+
+.fd-ball.reveal.yes {
+  box-shadow:
+    inset -30px -40px 80px rgba(0, 0, 0, 0.9),
+    inset 25px 30px 70px rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 0 6px #0b0b0b,
+    0 0 0 7px #1f1f1f,
+    0 0 60px 8px rgba(74, 222, 128, 0.55);
+}
+.fd-ball.reveal.no {
+  box-shadow:
+    inset -30px -40px 80px rgba(0, 0, 0, 0.9),
+    inset 25px 30px 70px rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 0 6px #0b0b0b,
+    0 0 0 7px #1f1f1f,
+    0 0 60px 8px rgba(248, 113, 113, 0.45);
+}
+.fd-ball.reveal.maybe {
+  box-shadow:
+    inset -30px -40px 80px rgba(0, 0, 0, 0.9),
+    inset 25px 30px 70px rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 0 6px #0b0b0b,
+    0 0 0 7px #1f1f1f,
+    0 0 60px 8px rgba(250, 204, 21, 0.4);
+}
+
+.fd-dial {
+  width: min(540px, 100%);
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 20px 24px;
+  text-align: left;
+}
+.fd-dial__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.fd-dial__head label {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c9d1d9;
+  flex: 1;
+}
+.fd-dial__readout {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 22px;
+  color: #f0f6fc;
+  min-width: 50px;
+  text-align: right;
+}
+.fd-dial__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.15);
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+}
+.fd-t3 .fd-dial__label {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.4);
+}
+.fd-t4 .fd-dial__label {
+  background: rgba(244, 114, 182, 0.18);
+  color: #f472b6;
+  border-color: rgba(244, 114, 182, 0.45);
+}
+.fd-t5 .fd-dial__label {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.5);
+  animation: fdBlink 0.6s steps(2) infinite;
+}
+
+.fd-dial input[type=range] {
+  width: 100%;
+  accent-color: #c084fc;
+  cursor: pointer;
+}
+
+.fd-dial__hint {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.fd-footnote {
+  color: #6e7681;
+  font-size: 13px;
+}
